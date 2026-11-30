@@ -12,7 +12,6 @@ Every run appends a line to data/refresh_log.csv. A series that fails keeps its
 previous data and is flagged "stale" rather than wiping the chart.
 
 Usage:  python scripts/fetch_data.py            # normal refresh
-        python scripts/fetch_data.py --discover # print candidate SingStat tables/rows
 """
 import csv, io, json, re, sys, time, datetime as dt, urllib.request, urllib.parse
 from pathlib import Path
@@ -47,50 +46,41 @@ def get(url, tries=2, timeout=25):
 
 # ---------------------------------------------------------------- SingStat
 SS_SPECS = {
+    # id = SingStat Table Builder resource ID; dgs = the same table on data.gov.sg (fallback mirror)
     "gdp": dict(
-        id=None,  # pinned after discovery; keyword search is the fallback
-        keywords=["Gross Domestic Product In Chained"],
-        include=["chained", "quarterly"], exclude=["percent", "change", "seasonally", "expenditure", "per capita"],
-        row=r"^GDP|^Gross Domestic Product", transform="yoy4",
+        id="M015911", dgs="d_1506368f0e7928ac18e42f84d1c450a3",
+        row=r"^GDP In Chained", transform=None,
         title="Real GDP growth", units="% change, year on year",
         frequency="Quarterly", source="Singapore Department of Statistics (DOS) / MTI",
-        note="Computed from GDP in chained (2015) dollars: (level / level four quarters earlier − 1) × 100.",
+        note="None: year-on-year growth of GDP in chained (2015) dollars, as published by DOS.",
     ),
     "cpi": dict(
-        id=None,
-        keywords=["Consumer Price Index (CPI)", "Consumer Price Index"],
-        include=["consumer price index", "monthly"], exclude=["percent", "change", "household", "income", "core", "weight", "contribution"],
-        row=r"^All Items", transform="yoy12",
+        id="M213781", dgs="d_422478b78b3ec1850bf2c4817cee835c",
+        row=r"^All Items$", transform=None,
         title="Headline CPI inflation", units="% change, year on year",
         frequency="Monthly", source="Singapore Department of Statistics (DOS)",
-        note="Computed from the CPI All Items index: (index / index 12 months earlier − 1) × 100. Base-year rebasing does not affect year-on-year rates.",
+        note="None: year-on-year % change in the CPI All Items index (2024 = 100), as published by DOS.",
     ),
     "unemp": dict(
-        id=None,
-        keywords=["Unemployment Rate"],
-        include=["unemployment rate", "seasonally adjusted"], exclude=["annual", "age", "sex", "education", "residents by"],
-        row=r"^(Overall|Total)", transform=None,
-        title="Unemployment rate (overall, seasonally adjusted)", units="% of labour force",
-        frequency="Quarterly", source="Ministry of Manpower (MOM), via SingStat",
-        note="No transformation.",
+        id="M182342", dgs="d_b816a930bca0eb19fdf20fcbfcdd4c39",
+        row=r"^Total Unemployment Rate", transform=None,
+        title="Unemployment rate (total, seasonally adjusted)", units="% of labour force",
+        frequency="Quarterly (end of period)", source="Ministry of Manpower (MOM), via SingStat",
+        note="None: total (residents and non-residents) rate, seasonally adjusted, as published.",
     ),
     "sora": dict(
-        id=None,
-        keywords=["SORA", "Domestic Interest Rates", "Interest Rates"],
-        include=["interest rate"], exclude=["annual", "deposit", "foreign", "lending"],
-        row=r"3-?Month Compounded SORA|Compounded SORA|SORA", transform=None,
+        id="M700071", dgs="d_5fe5a4bb4a1ecc4d8a56a095832e2b24",
+        row=r"Compounded Singapore Overnight Rate Average \(SORA\) - 3 Month", transform=None,
         title="3-month compounded SORA", units="% per annum",
-        frequency="Monthly", source="Monetary Authority of Singapore (MAS), via SingStat",
-        note="SORA = Singapore Overnight Rate Average, the SGD benchmark rate. End-of-period monthly value as published; no transformation.",
+        frequency="Monthly (end of period)", source="Monetary Authority of Singapore (MAS), via SingStat",
+        note="None. SORA (Singapore Overnight Rate Average) is the SGD benchmark rate; the 3-month compounded rate is the backward-looking average used to price SGD loans.",
     ),
     "office": dict(
-        id=None,
-        keywords=["Rental Index Of Office", "Office Space", "Rental Index"],
-        include=["office"], exclude=["annual", "vacancy", "stock", "supply", "price index of office"],
-        row=r"Central Region|^Total|Office", transform=None,
-        title="Office rental index (URA, Central Region)", units="Index (base period as published by URA)",
+        id="M210211", dgs="d_0c8aa26a461084bdf712976aae1d810a",
+        row=r"^Whole Of Central Region", transform="rebase:2019-12-31",
+        title="Office rental index (URA, whole of Central Region)", units="Index, 2019 Q4 = 100",
         frequency="Quarterly", source="Urban Redevelopment Authority (URA), via SingStat",
-        note="Index level as published; no rebasing.",
+        note="Rebased: URA publishes 1998 Q4 = 100; divided by the 2019 Q4 value and multiplied by 100 so the chart reads as change since just before COVID.",
     ),
 }
 
@@ -118,26 +108,6 @@ def month_end(y, mth):
     return (nxt - dt.timedelta(days=1)).isoformat()
 
 
-def ss_search(keyword):
-    url = f"{SINGSTAT}/resourceid?" + urllib.parse.urlencode({"keyword": keyword, "searchOption": "all"})
-    js = json.loads(get(url))
-    return (js.get("Data") or {}).get("records") or []
-
-
-def ss_candidates(spec):
-    seen, out = set(), []
-    for kw in spec["keywords"]:
-        for r in ss_search(kw):
-            t = (r.get("title") or "").lower()
-            if r.get("id") in seen:
-                continue
-            seen.add(r.get("id"))
-            if all(w in t for w in spec["include"]) and not any(w in t for w in spec["exclude"]):
-                out.append(r)
-    out.sort(key=lambda r: len(r.get("title", "")))
-    return out
-
-
 def ss_table(rid):
     js = json.loads(get(f"{SINGSTAT}/tabledata/{rid}?limit=3000"))
     if js.get("StatusCode") not in (200, None) or not js.get("Data"):
@@ -153,35 +123,45 @@ def ss_pick_row(table, pattern):
     raise RuntimeError(f"no row matching /{pattern}/ in {table.get('id')}: " + "; ".join(r.get('rowText', '') for r in rows[:15]))
 
 
+def ss_points(cols):
+    pts = []
+    for k, v in cols:
+        d = ss_period(k)
+        if d and v not in (None, "", "na", "-"):
+            try:
+                pts.append((d, float(str(v).replace(",", ""))))
+            except ValueError:
+                pass
+    return sorted(pts)
+
+
 def ss_fetch(key, spec, log):
-    ids = [spec["id"]] if spec.get("id") else []
-    if not ids:
-        ids = [c["id"] for c in ss_candidates(spec)]
-        log.append(f"{key}: candidates {ids[:6]}")
-    err = None
-    for rid in ids[:6]:
-        try:
-            tab = ss_table(rid)
-            row = ss_pick_row(tab, spec["row"])
-            pts = []
-            for c in row.get("columns", []):
-                d = ss_period(c.get("key", ""))
-                v = c.get("value")
-                if d and v not in (None, "", "na", "-"):
-                    try:
-                        pts.append((d, float(str(v).replace(",", ""))))
-                    except ValueError:
-                        pass
-            pts.sort()
-            if len(pts) < 8:
-                raise RuntimeError(f"{rid}: only {len(pts)} points")
-            return pts, dict(table_id=rid, table_title=tab.get("title"), row=row.get("rowText"),
-                             source_url=f"https://tablebuilder.singstat.gov.sg/table/TS/{rid}",
-                             source_last_updated=tab.get("dataLastUpdated"))
-        except Exception as e:
-            err = e
-            log.append(f"{key}: {rid} rejected: {e}")
-    raise RuntimeError(f"{key}: no usable SingStat table ({err})")
+    rid = spec["id"]
+    try:
+        tab = ss_table(rid)
+        row = ss_pick_row(tab, spec["row"])
+        pts = ss_points((c.get("key", ""), c.get("value")) for c in row.get("columns", []))
+        if len(pts) < 8:
+            raise RuntimeError(f"only {len(pts)} points")
+        return pts, dict(table_id=rid, table_title=tab.get("title"), row=row.get("rowText"), via="SingStat Table Builder API",
+                         source_url=f"https://tablebuilder.singstat.gov.sg/table/TS/{rid}",
+                         source_last_updated=tab.get("dataLastUpdated"))
+    except Exception as e:
+        log.append(f"{key}: SingStat {rid} failed ({e}); trying data.gov.sg mirror")
+    js = json.loads(get(f"https://data.gov.sg/api/action/datastore_search?resource_id={spec['dgs']}&limit=200"))
+    for rec in js["result"]["records"]:
+        if re.search(spec["row"], rec.get("DataSeries", ""), re.I):
+            pts = ss_points((k, v) for k, v in rec.items() if k not in ("DataSeries", "_id"))
+            return pts, dict(table_id=rid, row=rec["DataSeries"], via="data.gov.sg mirror of SingStat table",
+                             source_url=f"https://tablebuilder.singstat.gov.sg/table/TS/{rid}")
+    raise RuntimeError(f"{key}: row not found on data.gov.sg either")
+
+
+def rebase(pts, base_date):
+    b = dict(pts).get(base_date)
+    if not b:
+        raise RuntimeError(f"rebase: no observation at {base_date}")
+    return [(d, round(v / b * 100, 2)) for d, v in pts]
 
 
 def yoy(pts, lag):
@@ -247,35 +227,19 @@ def bis_fetch(key, spec, log):
 
 # ---------------------------------------------------------------- main
 def main():
-    discover = "--discover" in sys.argv
     DATA.mkdir(exist_ok=True)
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     old = json.loads(OUT.read_text()) if OUT.exists() else {"series": {}}
     log, series, ok = [], {}, 0
-
-    if discover:
-        for key, spec in SS_SPECS.items():
-            print(f"\n=== {key}")
-            for c in ss_candidates(spec)[:6]:
-                print(f"  {c['id']}: {c.get('title')}")
-                try:
-                    tab = ss_table(c["id"])
-                    for r in (tab.get("row") or [])[:12]:
-                        cols = r.get("columns") or []
-                        print(f"      row: {r.get('rowText')!r} [{r.get('uoM')}] {cols[0]['key'] if cols else ''} .. {cols[-1]['key'] if cols else ''}")
-                except Exception as e:
-                    print("      ", e)
-        return
 
     jobs = [(k, s, ss_fetch) for k, s in SS_SPECS.items()] + [(k, s, bis_fetch) for k, s in BIS_SPECS.items()]
     for key, spec, fn in jobs:
         meta = {k: v for k, v in spec.items() if k in ("title", "units", "frequency", "source", "convention", "note", "source_url")}
         try:
             pts, extra = fn(key, spec, log)
-            if spec.get("transform") == "yoy4":
-                pts = yoy(pts, 4)
-            elif spec.get("transform") == "yoy12":
-                pts = yoy(pts, 12)
+            tr = spec.get("transform") or ""
+            if tr.startswith("rebase:"):
+                pts = rebase(pts, tr.split(":", 1)[1])
             cutoff = f"{START_YEAR}-01-01" if key != "usdsgd" else spec.get("start", "2020-01-01")
             pts = [p for p in pts if p[0] >= cutoff]
             meta.update(extra)
