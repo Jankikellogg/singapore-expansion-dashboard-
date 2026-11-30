@@ -22,7 +22,7 @@ DATA = ROOT / "data"
 OUT = DATA / "series.json"
 LOG = DATA / "refresh_log.csv"
 START_YEAR = 2015  # sample: ten years, covers the 2020 shock and the post-2022 tightening
-UA = {"User-Agent": "Mozilla/5.0 (singapore-expansion-dashboard; GitHub Actions)",
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
       "Accept": "application/json, text/csv, */*"}
 SINGSTAT = "https://tablebuilder.singstat.gov.sg/api/table"
 BIS = "https://stats.bis.org/api/v1/data"

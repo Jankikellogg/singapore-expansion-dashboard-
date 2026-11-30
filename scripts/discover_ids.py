@@ -1,20 +1,20 @@
 """One-off helper: list data.gov.sg datasets whose names match our indicators,
 with the SingStat Table Builder ID each one is adapted from, then show that table's rows."""
 import json, re, sys, time, urllib.request
-UA = {"User-Agent": "Mozilla/5.0 (singapore-expansion-dashboard)"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36", "Accept": "application/json"}
 def get(u):
     with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30) as r:
         return json.loads(r.read())
 PAT = {
- "gdp": r"gross domestic product in chained.*quarterly|gdp in chained.*quarterly",
- "cpi": r"consumer price index.*base year.*monthly",
- "unemp": r"unemployment rate.*seasonally adjusted",
- "sora": r"sora|interest rates",
- "office": r"office",
+ "gdp": r"gross domestic product in chained.*year on year.*quarterly",
+ "cpi": r"over corresponding period.*2024 as base year, monthly",
+ "unemp": r"unemployment rate.*(quarterly|monthly)",
+ "sora": r"sora|interest rate|singapore overnight",
+ "office": r"rental index, office in central region",
 }
 hits = {k: [] for k in PAT}
 page = 1
-while page < 200:
+while page < 900:
     d = get(f"https://api-production.data.gov.sg/v2/public/api/datasets?page={page}")["data"]
     for ds in d["datasets"]:
         n = ds["name"].lower()
