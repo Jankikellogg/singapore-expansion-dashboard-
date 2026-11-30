@@ -1,0 +1,72 @@
+name: Refresh data and publish dashboard
+
+on:
+  schedule:
+    - cron: "17 23 * * *"   # daily at 23:17 UTC (07:17 Singapore time), after most SingStat/BIS releases
+  workflow_dispatch:
+    inputs:
+      discover:
+        description: "Print candidate SingStat tables instead of refreshing"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["index.html", "scripts/**", ".github/workflows/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Discover SingStat tables
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.discover }}
+        run: python scripts/fetch_data.py --discover
+
+      - name: Fetch data from primary sources
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.discover) }}
+        run: python scripts/fetch_data.py | tee fetch.log
+
+      - name: Commit refreshed data and log
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.discover) }}
+        run: |
+          git config user.name "dashboard-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git commit -m "Data refresh $(date -u +'%Y-%m-%d %H:%M UTC')" || echo "nothing to commit"
+          git pull --rebase origin main && git push origin HEAD:main
+
+      - name: Build site
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.discover) }}
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r data _site/data
+
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.discover) }}
+        with:
+          path: _site
+
+  deploy:
+    needs: refresh
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.discover) }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
