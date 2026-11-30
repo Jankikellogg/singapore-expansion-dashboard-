@@ -28,16 +28,20 @@ SINGSTAT = "https://tablebuilder.singstat.gov.sg/api/table"
 BIS = "https://stats.bis.org/api/v1/data"
 
 
-def get(url, tries=4):
+def get(url, tries=2, timeout=25):
     last = None
     for i in range(tries):
+        t0 = time.time()
         try:
             req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read().decode("utf-8-sig")
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                body = r.read().decode("utf-8-sig")
+            print(f"  GET {url[:110]} -> {r.status} {len(body)}B {time.time()-t0:.1f}s", flush=True)
+            return body
         except Exception as e:  # network hiccups are common on shared runners
             last = e
-            time.sleep(3 * (i + 1))
+            print(f"  GET {url[:110]} -> {type(e).__name__}: {e} ({time.time()-t0:.1f}s)", flush=True)
+            time.sleep(3)
     raise RuntimeError(f"GET failed after {tries} tries: {url}: {last}")
 
 
@@ -252,7 +256,7 @@ def main():
     if discover:
         for key, spec in SS_SPECS.items():
             print(f"\n=== {key}")
-            for c in ss_candidates(spec)[:8]:
+            for c in ss_candidates(spec)[:6]:
                 print(f"  {c['id']}: {c.get('title')}")
                 try:
                     tab = ss_table(c["id"])

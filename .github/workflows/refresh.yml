@@ -25,6 +25,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,11 +34,11 @@ jobs:
 
       - name: Discover SingStat tables
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.discover }}
-        run: python scripts/fetch_data.py --discover
+        run: python -u scripts/fetch_data.py --discover
 
       - name: Fetch data from primary sources
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.discover) }}
-        run: python scripts/fetch_data.py | tee fetch.log
+        run: python -u scripts/fetch_data.py
 
       - name: Commit refreshed data and log
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.discover) }}
