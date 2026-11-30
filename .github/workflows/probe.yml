@@ -1,0 +1,22 @@
+name: Probe data endpoints
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          probe() { echo "== $1"; curl -sS -m 25 -o /tmp/b -w "%{http_code} %{size_download}B %{time_total}s\n" -A "${2:-Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36}" "$1" || true; head -c 400 /tmp/b 2>/dev/null; echo; }
+          probe "https://tablebuilder.singstat.gov.sg/api/table/tabledata/M212881?limit=2"
+          probe "https://tablebuilder.singstat.gov.sg/api/table/resourceid?keyword=unemployment&searchOption=all" "curl/8.5"
+          probe "https://www.singstat.gov.sg/"
+          probe "https://api-production.data.gov.sg/v2/public/api/datasets?page=1"
+          probe "https://data.gov.sg/api/action/datastore_search?resource_id=d_de7e93a1d0e22c790516a632747bf7f0&limit=2"
+          probe "https://api.data.gov.sg/v1/environment/air-temperature"
+          probe "https://eservices.mas.gov.sg/statistics/api/v1/domesticinterestrates/sora?rows=2"
+          probe "https://www.mas.gov.sg/"
+          probe "https://stats.bis.org/api/v1/data/WS_EER/M.N.B.SG/all?startPeriod=2025-06&format=csv"
+          probe "https://stats.bis.org/api/v1/data/WS_XRU/D.SG.SGD.A/all?startPeriod=2025-11-20&format=csv"
+          probe "https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.SG.771/all?startPeriod=2025-01&format=csv"
+          probe "https://api.imf.org/external/sdmx/2.1/dataflow"
+          probe "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/SGP"
