@@ -1,8 +1,8 @@
 {
  "country": "Singapore",
  "question": "Is now a good time for a US-based company to expand into Singapore?",
- "last_refresh_attempt_utc": "2026-12-05T04:26:32+00:00",
- "last_successful_refresh_utc": "2026-12-05T04:26:32+00:00",
+ "last_refresh_attempt_utc": "2026-12-06T03:59:34+00:00",
+ "last_successful_refresh_utc": "2026-12-06T03:59:34+00:00",
  "series_ok": 8,
  "series_total": 8,
  "series": {
@@ -19,7 +19,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M015911",
    "source_last_updated": "24/11/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-05T04:26:32+00:00",
+   "fetched_at_utc": "2026-12-06T03:59:34+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 6.1,
    "data": [
@@ -226,7 +226,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M213781",
    "source_last_updated": "23/11/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-05T04:26:32+00:00",
+   "fetched_at_utc": "2026-12-06T03:59:34+00:00",
    "latest_date": "2026-10-31",
    "latest_value": 1.9,
    "data": [
@@ -813,7 +813,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M182342",
    "source_last_updated": "30/10/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-05T04:26:32+00:00",
+   "fetched_at_utc": "2026-12-06T03:59:34+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 2.0,
    "data": [
@@ -1020,7 +1020,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M700071",
    "source_last_updated": "13/11/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-05T04:26:32+00:00",
+   "fetched_at_utc": "2026-12-06T03:59:34+00:00",
    "latest_date": "2026-10-31",
    "latest_value": 1.297,
    "data": [
@@ -1607,7 +1607,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M210211",
    "source_last_updated": "23/10/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-05T04:26:32+00:00",
+   "fetched_at_utc": "2026-12-06T03:59:34+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 119.65,
    "data": [
@@ -1811,7 +1811,7 @@
    "source_url": "https://data.bis.org/topics/XRU/BIS,WS_XRU,1.0/D.SG.SGD.A",
    "api_url": "https://stats.bis.org/api/v1/data/WS_XRU/D.SG.SGD.A/all?startPeriod=2020-01-01&format=csv",
    "status": "ok",
-   "fetched_at_utc": "2026-12-05T04:26:32+00:00",
+   "fetched_at_utc": "2026-12-06T03:59:34+00:00",
    "latest_date": "2026-12-01",
    "latest_value": 1.291373,
    "data": [
@@ -8919,7 +8919,7 @@
    "source_url": "https://data.bis.org/topics/EER/BIS,WS_EER,1.0/M.N.B.SG",
    "api_url": "https://stats.bis.org/api/v1/data/WS_EER/M.N.B.SG/all?startPeriod=2015-01&format=csv",
    "status": "ok",
-   "fetched_at_utc": "2026-12-05T04:26:32+00:00",
+   "fetched_at_utc": "2026-12-06T03:59:34+00:00",
    "latest_date": "2026-10-31",
    "latest_value": 114.38,
    "data": [
@@ -9503,7 +9503,7 @@
    "source_url": "https://data.bis.org/topics/EER/BIS,WS_EER,1.0/M.R.B.SG",
    "api_url": "https://stats.bis.org/api/v1/data/WS_EER/M.R.B.SG/all?startPeriod=2015-01&format=csv",
    "status": "ok",
-   "fetched_at_utc": "2026-12-05T04:26:32+00:00",
+   "fetched_at_utc": "2026-12-06T03:59:34+00:00",
    "latest_date": "2026-10-31",
    "latest_value": 114.89,
    "data": [
