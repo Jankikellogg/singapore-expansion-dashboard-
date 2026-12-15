@@ -1,8 +1,8 @@
 {
  "country": "Singapore",
  "question": "Is now a good time for a US-based company to expand into Singapore?",
- "last_refresh_attempt_utc": "2026-12-14T10:50:18+00:00",
- "last_successful_refresh_utc": "2026-12-14T10:50:18+00:00",
+ "last_refresh_attempt_utc": "2026-12-15T16:51:46+00:00",
+ "last_successful_refresh_utc": "2026-12-15T16:51:46+00:00",
  "series_ok": 8,
  "series_total": 8,
  "series": {
@@ -13,11 +13,13 @@
    "source": "Singapore Department of Statistics (DOS) / MTI",
    "note": "None: year-on-year growth of GDP in chained (2015) dollars, as published by DOS.",
    "table_id": "M015911",
+   "table_title": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Year On Year Growth Rate, Quarterly",
    "row": "GDP In Chained (2015) Dollars",
-   "via": "data.gov.sg mirror of SingStat table",
+   "via": "SingStat Table Builder API",
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M015911",
+   "source_last_updated": "24/11/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-14T10:50:18+00:00",
+   "fetched_at_utc": "2026-12-15T16:51:46+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 6.1,
    "data": [
@@ -218,11 +220,13 @@
    "source": "Singapore Department of Statistics (DOS)",
    "note": "None: year-on-year % change in the CPI All Items index (2024 = 100), as published by DOS.",
    "table_id": "M213781",
+   "table_title": "Percent Change In Consumer Price Index (CPI) Over Corresponding Period Of Previous Year, 2024 As Base Year, Monthly",
    "row": "All Items",
-   "via": "data.gov.sg mirror of SingStat table",
+   "via": "SingStat Table Builder API",
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M213781",
+   "source_last_updated": "23/11/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-14T10:50:18+00:00",
+   "fetched_at_utc": "2026-12-15T16:51:46+00:00",
    "latest_date": "2026-10-31",
    "latest_value": 1.9,
    "data": [
@@ -803,11 +807,13 @@
    "source": "Ministry of Manpower (MOM), via SingStat",
    "note": "None: total (residents and non-residents) rate, seasonally adjusted, as published.",
    "table_id": "M182342",
+   "table_title": "Unemployment Rate (End Of Period), Quarterly, Seasonally Adjusted",
    "row": "Total Unemployment Rate, (SA)",
-   "via": "data.gov.sg mirror of SingStat table",
+   "via": "SingStat Table Builder API",
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M182342",
+   "source_last_updated": "30/10/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-14T10:50:18+00:00",
+   "fetched_at_utc": "2026-12-15T16:51:46+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 2.0,
    "data": [
@@ -1008,13 +1014,15 @@
    "source": "Monetary Authority of Singapore (MAS), via SingStat",
    "note": "None. SORA (Singapore Overnight Rate Average) is the SGD benchmark rate; the 3-month compounded rate is the backward-looking average used to price SGD loans.",
    "table_id": "M700071",
+   "table_title": "Current Banks Interest Rates (End Of Period), Monthly",
    "row": "Compounded Singapore Overnight Rate Average (SORA) - 3 Month",
-   "via": "data.gov.sg mirror of SingStat table",
+   "via": "SingStat Table Builder API",
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M700071",
+   "source_last_updated": "14/12/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-14T10:50:18+00:00",
-   "latest_date": "2026-10-31",
-   "latest_value": 1.297,
+   "fetched_at_utc": "2026-12-15T16:51:46+00:00",
+   "latest_date": "2026-11-30",
+   "latest_value": 1.3916,
    "data": [
     [
      "2015-01-31",
@@ -1583,6 +1591,10 @@
     [
      "2026-10-31",
      1.297
+    ],
+    [
+     "2026-11-30",
+     1.3916
     ]
    ]
   },
@@ -1593,11 +1605,13 @@
    "source": "Urban Redevelopment Authority (URA), via SingStat",
    "note": "Rebased: URA publishes 1998 Q4 = 100; divided by the 2019 Q4 value and multiplied by 100 so the chart reads as change since just before COVID.",
    "table_id": "M210211",
+   "table_title": "Property Rental Index, Office In Central Region By Locality, (4th Quarter 1998 = 100), Quarterly",
    "row": "Whole Of Central Region",
-   "via": "data.gov.sg mirror of SingStat table",
+   "via": "SingStat Table Builder API",
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M210211",
+   "source_last_updated": "23/10/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-14T10:50:18+00:00",
+   "fetched_at_utc": "2026-12-15T16:51:46+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 119.65,
    "data": [
@@ -1801,7 +1815,7 @@
    "source_url": "https://data.bis.org/topics/XRU/BIS,WS_XRU,1.0/D.SG.SGD.A",
    "api_url": "https://stats.bis.org/api/v1/data/WS_XRU/D.SG.SGD.A/all?startPeriod=2020-01-01&format=csv",
    "status": "ok",
-   "fetched_at_utc": "2026-12-14T10:50:18+00:00",
+   "fetched_at_utc": "2026-12-15T16:51:46+00:00",
    "latest_date": "2026-12-10",
    "latest_value": 1.292953,
    "data": [
@@ -8937,7 +8951,7 @@
    "source_url": "https://data.bis.org/topics/EER/BIS,WS_EER,1.0/M.N.B.SG",
    "api_url": "https://stats.bis.org/api/v1/data/WS_EER/M.N.B.SG/all?startPeriod=2015-01&format=csv",
    "status": "ok",
-   "fetched_at_utc": "2026-12-14T10:50:18+00:00",
+   "fetched_at_utc": "2026-12-15T16:51:46+00:00",
    "latest_date": "2026-10-31",
    "latest_value": 114.38,
    "data": [
@@ -9521,7 +9535,7 @@
    "source_url": "https://data.bis.org/topics/EER/BIS,WS_EER,1.0/M.R.B.SG",
    "api_url": "https://stats.bis.org/api/v1/data/WS_EER/M.R.B.SG/all?startPeriod=2015-01&format=csv",
    "status": "ok",
-   "fetched_at_utc": "2026-12-14T10:50:18+00:00",
+   "fetched_at_utc": "2026-12-15T16:51:46+00:00",
    "latest_date": "2026-10-31",
    "latest_value": 114.89,
    "data": [
