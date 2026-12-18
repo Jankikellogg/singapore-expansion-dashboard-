@@ -1,8 +1,8 @@
 {
  "country": "Singapore",
  "question": "Is now a good time for a US-based company to expand into Singapore?",
- "last_refresh_attempt_utc": "2026-12-17T03:18:30+00:00",
- "last_successful_refresh_utc": "2026-12-17T03:18:30+00:00",
+ "last_refresh_attempt_utc": "2026-12-18T02:27:16+00:00",
+ "last_successful_refresh_utc": "2026-12-18T02:27:16+00:00",
  "series_ok": 8,
  "series_total": 8,
  "series": {
@@ -19,7 +19,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M015911",
    "source_last_updated": "24/11/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-17T03:18:30+00:00",
+   "fetched_at_utc": "2026-12-18T02:27:16+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 6.1,
    "data": [
@@ -226,7 +226,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M213781",
    "source_last_updated": "23/11/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-17T03:18:30+00:00",
+   "fetched_at_utc": "2026-12-18T02:27:16+00:00",
    "latest_date": "2026-10-31",
    "latest_value": 1.9,
    "data": [
@@ -813,7 +813,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M182342",
    "source_last_updated": "30/10/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-17T03:18:30+00:00",
+   "fetched_at_utc": "2026-12-18T02:27:16+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 2.0,
    "data": [
@@ -1020,7 +1020,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M700071",
    "source_last_updated": "14/12/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-17T03:18:30+00:00",
+   "fetched_at_utc": "2026-12-18T02:27:16+00:00",
    "latest_date": "2026-11-30",
    "latest_value": 1.3916,
    "data": [
@@ -1611,7 +1611,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M210211",
    "source_last_updated": "23/10/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-17T03:18:30+00:00",
+   "fetched_at_utc": "2026-12-18T02:27:16+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 119.65,
    "data": [
@@ -1815,9 +1815,9 @@
    "source_url": "https://data.bis.org/topics/XRU/BIS,WS_XRU,1.0/D.SG.SGD.A",
    "api_url": "https://stats.bis.org/api/v1/data/WS_XRU/D.SG.SGD.A/all?startPeriod=2020-01-01&format=csv",
    "status": "ok",
-   "fetched_at_utc": "2026-12-17T03:18:30+00:00",
-   "latest_date": "2026-12-10",
-   "latest_value": 1.292953,
+   "fetched_at_utc": "2026-12-18T02:27:16+00:00",
+   "latest_date": "2026-12-15",
+   "latest_value": 1.300941,
    "data": [
     [
      "2020-01-02",
@@ -8938,6 +8938,18 @@
     [
      "2026-12-10",
      1.292953
+    ],
+    [
+     "2026-12-11",
+     1.296118
+    ],
+    [
+     "2026-12-14",
+     1.298866
+    ],
+    [
+     "2026-12-15",
+     1.300941
     ]
    ]
   },
@@ -8951,9 +8963,9 @@
    "source_url": "https://data.bis.org/topics/EER/BIS,WS_EER,1.0/M.N.B.SG",
    "api_url": "https://stats.bis.org/api/v1/data/WS_EER/M.N.B.SG/all?startPeriod=2015-01&format=csv",
    "status": "ok",
-   "fetched_at_utc": "2026-12-17T03:18:30+00:00",
-   "latest_date": "2026-10-31",
-   "latest_value": 114.38,
+   "fetched_at_utc": "2026-12-18T02:27:16+00:00",
+   "latest_date": "2026-11-30",
+   "latest_value": 114.54,
    "data": [
     [
      "2015-01-31",
@@ -9522,6 +9534,10 @@
     [
      "2026-10-31",
      114.38
+    ],
+    [
+     "2026-11-30",
+     114.54
     ]
    ]
   },
@@ -9535,9 +9551,9 @@
    "source_url": "https://data.bis.org/topics/EER/BIS,WS_EER,1.0/M.R.B.SG",
    "api_url": "https://stats.bis.org/api/v1/data/WS_EER/M.R.B.SG/all?startPeriod=2015-01&format=csv",
    "status": "ok",
-   "fetched_at_utc": "2026-12-17T03:18:30+00:00",
-   "latest_date": "2026-10-31",
-   "latest_value": 114.89,
+   "fetched_at_utc": "2026-12-18T02:27:16+00:00",
+   "latest_date": "2026-11-30",
+   "latest_value": 115.05,
    "data": [
     [
      "2015-01-31",
@@ -10069,43 +10085,47 @@
     ],
     [
      "2026-01-31",
-     114.22
+     114.29
     ],
     [
      "2026-02-28",
-     114.35
+     114.43
     ],
     [
      "2026-03-31",
-     114.91
+     114.98
     ],
     [
      "2026-04-30",
-     113.86
+     113.82
     ],
     [
      "2026-05-31",
-     114.41
+     114.37
     ],
     [
      "2026-06-30",
-     114.44
-    ],
-    [
-     "2026-07-31",
      114.39
     ],
     [
+     "2026-07-31",
+     114.34
+    ],
+    [
      "2026-08-31",
-     114.92
+     114.87
     ],
     [
      "2026-09-30",
-     114.89
+     114.84
     ],
     [
      "2026-10-31",
-     114.89
+     114.42
+    ],
+    [
+     "2026-11-30",
+     115.05
     ]
    ]
   }
