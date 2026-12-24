@@ -1,9 +1,9 @@
 {
  "country": "Singapore",
  "question": "Is now a good time for a US-based company to expand into Singapore?",
- "last_refresh_attempt_utc": "2026-12-23T03:22:47+00:00",
+ "last_refresh_attempt_utc": "2026-12-24T03:24:18+00:00",
  "last_successful_refresh_utc": "2026-12-23T03:22:47+00:00",
- "series_ok": 8,
+ "series_ok": 5,
  "series_total": 8,
  "series": {
   "gdp": {
@@ -19,7 +19,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M015911",
    "source_last_updated": "24/11/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-23T03:22:47+00:00",
+   "fetched_at_utc": "2026-12-24T03:24:18+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 6.1,
    "data": [
@@ -224,11 +224,11 @@
    "row": "All Items",
    "via": "SingStat Table Builder API",
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M213781",
-   "source_last_updated": "23/11/2026",
+   "source_last_updated": "23/12/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-23T03:22:47+00:00",
-   "latest_date": "2026-10-31",
-   "latest_value": 1.9,
+   "fetched_at_utc": "2026-12-24T03:24:18+00:00",
+   "latest_date": "2026-11-30",
+   "latest_value": 2.3,
    "data": [
     [
      "2015-01-31",
@@ -797,6 +797,10 @@
     [
      "2026-10-31",
      1.9
+    ],
+    [
+     "2026-11-30",
+     2.3
     ]
    ]
   },
@@ -813,7 +817,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M182342",
    "source_last_updated": "21/12/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-23T03:22:47+00:00",
+   "fetched_at_utc": "2026-12-24T03:24:18+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 2.0,
    "data": [
@@ -1020,7 +1024,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M700071",
    "source_last_updated": "14/12/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-23T03:22:47+00:00",
+   "fetched_at_utc": "2026-12-24T03:24:18+00:00",
    "latest_date": "2026-11-30",
    "latest_value": 1.3916,
    "data": [
@@ -1611,7 +1615,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M210211",
    "source_last_updated": "23/10/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-23T03:22:47+00:00",
+   "fetched_at_utc": "2026-12-24T03:24:18+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 119.65,
    "data": [
@@ -1814,7 +1818,7 @@
    "note": "No transformation.",
    "source_url": "https://data.bis.org/topics/XRU/BIS,WS_XRU,1.0/D.SG.SGD.A",
    "api_url": "https://stats.bis.org/api/v1/data/WS_XRU/D.SG.SGD.A/all?startPeriod=2020-01-01&format=csv",
-   "status": "ok",
+   "status": "stale",
    "fetched_at_utc": "2026-12-23T03:22:47+00:00",
    "latest_date": "2026-12-15",
    "latest_value": 1.300941,
@@ -8962,7 +8966,7 @@
    "note": "Index as published by the BIS (2020 = 100); MAS's own S$NEER policy band is not public.",
    "source_url": "https://data.bis.org/topics/EER/BIS,WS_EER,1.0/M.N.B.SG",
    "api_url": "https://stats.bis.org/api/v1/data/WS_EER/M.N.B.SG/all?startPeriod=2015-01&format=csv",
-   "status": "ok",
+   "status": "stale",
    "fetched_at_utc": "2026-12-23T03:22:47+00:00",
    "latest_date": "2026-11-30",
    "latest_value": 114.54,
@@ -9550,7 +9554,7 @@
    "note": "Index as published by the BIS (2020 = 100).",
    "source_url": "https://data.bis.org/topics/EER/BIS,WS_EER,1.0/M.R.B.SG",
    "api_url": "https://stats.bis.org/api/v1/data/WS_EER/M.R.B.SG/all?startPeriod=2015-01&format=csv",
-   "status": "ok",
+   "status": "stale",
    "fetched_at_utc": "2026-12-23T03:22:47+00:00",
    "latest_date": "2026-11-30",
    "latest_value": 115.05,
