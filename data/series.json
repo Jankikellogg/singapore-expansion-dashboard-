@@ -1,7 +1,7 @@
 {
  "country": "Singapore",
  "question": "Is now a good time for a US-based company to expand into Singapore?",
- "last_refresh_attempt_utc": "2026-12-25T03:11:49+00:00",
+ "last_refresh_attempt_utc": "2026-12-26T03:06:09+00:00",
  "last_successful_refresh_utc": "2026-12-23T03:22:47+00:00",
  "series_ok": 5,
  "series_total": 8,
@@ -19,7 +19,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M015911",
    "source_last_updated": "24/11/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-25T03:11:49+00:00",
+   "fetched_at_utc": "2026-12-26T03:06:09+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 6.1,
    "data": [
@@ -226,7 +226,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M213781",
    "source_last_updated": "23/12/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-25T03:11:49+00:00",
+   "fetched_at_utc": "2026-12-26T03:06:09+00:00",
    "latest_date": "2026-11-30",
    "latest_value": 2.3,
    "data": [
@@ -817,7 +817,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M182342",
    "source_last_updated": "21/12/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-25T03:11:49+00:00",
+   "fetched_at_utc": "2026-12-26T03:06:09+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 2.0,
    "data": [
@@ -1024,7 +1024,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M700071",
    "source_last_updated": "14/12/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-25T03:11:49+00:00",
+   "fetched_at_utc": "2026-12-26T03:06:09+00:00",
    "latest_date": "2026-11-30",
    "latest_value": 1.3916,
    "data": [
@@ -1615,7 +1615,7 @@
    "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M210211",
    "source_last_updated": "23/10/2026",
    "status": "ok",
-   "fetched_at_utc": "2026-12-25T03:11:49+00:00",
+   "fetched_at_utc": "2026-12-26T03:06:09+00:00",
    "latest_date": "2026-09-30",
    "latest_value": 119.65,
    "data": [
